@@ -6,7 +6,7 @@ Site de iluminação automotiva com orçamento pelo WhatsApp, catálogo de kits 
 
 - Página responsiva em português, com as cores e identidade da Vision LEDs Brasil.
 - Consulta com marca, modelo, ano e preferência por instalação local ou envio.
-- Simulação de estrada em perspectiva, com alcance ilustrativo, temperatura de cor, farol baixo/alto, chuva e pausa do movimento.
+- Comparação de estrada em perspectiva, com modos Farol comum / Vision LED / Comparar, transição suave, chuva e pausa do movimento. Cor, facho e liga/desliga ficam em opções recolhidas.
 - Contato publicado pela empresa: WhatsApp +55 43 99436-4617 e Instagram @visionleds_br.
 
 O site é estático: HTML, CSS e JavaScript. Não exige instalação de dependências nem compilação. Os arquivos publicados ficam em `dist/`.
@@ -35,10 +35,12 @@ node --check dist/road-simulator.js
 node --test tests/simulator.test.cjs
 ```
 
-Os testes cobrem pausa e retomada da animação, interrupção fora da tela ou em aba oculta, preferência por movimento reduzido, controles de luz e extremos do comparador.
+Os testes cobrem pausa e retomada, interrupção fora da tela ou em aba oculta, movimento reduzido, controles de luz, extremos do comparador, troca de farol com o trajeto pausado e remoção do ajuste de distância.
 
 ## Imagens e simulação
 
-A imagem de abertura foi gerada com IA para esta apresentação e está identificada como ilustrativa. As imagens dos produtos e os elementos da estrada são ilustrações. Os valores de distância e os fachos da simulação são parâmetros visuais, não medições ou especificações dos produtos. A equipe confirma compatibilidade, preço e garantia no orçamento.
+A imagem de abertura foi gerada com IA para esta apresentação e está identificada como ilustrativa. As imagens dos produtos e os elementos da estrada são ilustrações. A comparação tem perfis visuais fixos, sem controle de distância, sem escala em metros e sem promessas numéricas de alcance. Os parâmetros de renderização não representam ensaio fotométrico dos kits vendidos. A equipe confirma compatibilidade, preço e garantia no orçamento.
+
+Uma diferença real de alcance exige a identificação do kit e um ensaio ou ficha técnica do conjunto lâmpada/farol. A pesquisa e os limites da demonstração estão documentados em [docs/lighting-evidence.md](docs/lighting-evidence.md).
 
 O formulário monta a mensagem no navegador. Não há banco de leads, analytics ou envio automático de mensagens.

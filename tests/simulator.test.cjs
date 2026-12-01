@@ -11,7 +11,7 @@ function setup(reduced=false){
     setAttribute(k,v){this.attrs[k]=v;}
     emit(type,event={}){this.listeners[type]?.(event);}
     closest(){return this;}
-    getBoundingClientRect(){return {width:1100,height:570};}
+    getBoundingClientRect(){return {width:1100,height:600};}
   }
   let drawCalls=0;
   const context=new Proxy({}, {get(target,key){if(key==='createLinearGradient'||key==='createRadialGradient')return ()=>({addColorStop(){}});if(key==='createPattern')return ()=>({});if(key==='measureText')return text=>({width:text.length*7});return target[key]??(()=>{drawCalls++;});}});
@@ -22,14 +22,15 @@ function setup(reduced=false){
     group.buttons=[['4300','6000','6500'],['low','high'],['dry','rain']][i].map(value=>{const button=new Element();button.dataset.value=value;return button;});
     group.querySelectorAll=()=>group.buttons;return group;
   });
+  const views=['split','halogen','led'].map(view=>{const button=new Element();button.dataset.view=view;return button;});
   el('#road-canvas').getContext=()=>context;
-  el('#road-simulator').querySelectorAll=()=>groups;
+  el('#road-simulator').querySelectorAll=selector=>selector==='.view-controls button'?views:groups;
   const document={hidden:false,listeners:{},querySelector:el,createElement:()=>({getContext:()=>context}),addEventListener(type,callback){this.listeners[type]=callback;}};
   const media={matches:reduced,addEventListener(type,callback){this.callback=callback;}};
   let visibleCallback;
   const frames=new Map();let nextFrame=0;
   runInNewContext(source,{document,matchMedia:()=>media,devicePixelRatio:1,requestAnimationFrame(callback){frames.set(++nextFrame,callback);return nextFrame;},cancelAnimationFrame(id){frames.delete(id);},ResizeObserver:class{observe(){}},IntersectionObserver:class{constructor(callback){visibleCallback=callback;}observe(){}}});
-  return {el,groups,media,document,frames,get drawCalls(){return drawCalls;},visible(value){visibleCallback([{isIntersecting:value}]);},step(time){const scheduled=[...frames.values()];frames.clear();scheduled.forEach(callback=>callback(time));}};
+  return {el,groups,views,media,document,frames,get drawCalls(){return drawCalls;},visible(value){visibleCallback([{isIntersecting:value}]);},step(time){const scheduled=[...frames.values()];frames.clear();scheduled.forEach(callback=>callback(time));}};
 }
 
 test('movement pauses, resumes, and stops offscreen or in a hidden tab',()=>{
@@ -49,14 +50,40 @@ test('reduced motion starts paused and still permits manual playback',()=>{
   s.media.callback({matches:true});assert.equal(s.frames.size,0);
 });
 
-test('reach, high beam, weather, temperature and lights update the same scene',()=>{
-  const s=setup();s.el('#led-reach').value='160';s.el('#led-reach').emit('input');
-  assert.equal(s.el('#led-distance').textContent,'160');
-  s.groups[1].emit('click',{target:s.groups[1].buttons[1]});assert.equal(s.el('#led-distance').textContent,'216');assert.equal(s.el('#halogen-distance').textContent,'47');
+test('weather, beam and light controls remain available without a distance setting',()=>{
+  const s=setup();
+  s.groups[1].emit('click',{target:s.groups[1].buttons[1]});
   s.groups[2].emit('click',{target:s.groups[2].buttons[1]});s.groups[0].emit('click',{target:s.groups[0].buttons[0]});
-  assert.equal(s.el('#scene-state').textContent,'Farol alto · 4300K · Chuva');
-  s.el('#lights-toggle').emit('click');assert.equal(s.el('#led-distance').textContent,'0');assert.equal(s.el('#halogen-distance').textContent,'0');
-  s.el('#lights-toggle').emit('click');assert.equal(s.el('#led-distance').textContent,'216');
+  assert.equal(s.el('#scene-state').textContent,'Farol alto · Chuva');
+  assert.equal(s.groups[0].buttons[0].attrs['aria-pressed'],'true');
+  s.el('#lights-toggle').emit('click');assert.equal(s.el('#scene-state').textContent,'Faróis apagados');
+  s.el('#lights-toggle').emit('click');assert.equal(s.el('#lights-toggle').attrs['aria-pressed'],'true');
+});
+
+test('full-scene buttons select the right light and restore the interactive divider',()=>{
+  const s=setup(true);
+  for(const [button,value] of [[s.views[1],100],[s.views[2],0],[s.views[0],50]]){
+    button.emit('click');assert.equal(s.el('#comparison').style['--split'],`${value}%`);
+    assert.equal(button.attrs['aria-pressed'],'true');
+    assert.equal(s.el('#compare-range').disabled,button.dataset.view!=='split');
+    assert.equal(s.el('#comparison').attrs['data-view'],button.dataset.view);
+  }
+});
+
+test('changing the light while paused animates the divider and then stops rendering',()=>{
+  const s=setup();s.visible(true);s.el('#motion-toggle').emit('click');s.views[2].emit('click');
+  assert.equal(s.frames.size,1);assert.equal(s.el('#comparison').style['--split'],'50%');
+  for(let t=1000;t<=2000;t+=40)s.step(t);
+  assert.equal(s.el('#comparison').style['--split'],'0%');assert.equal(s.frames.size,0);
+  assert.equal(s.el('#motion-toggle').attrs['aria-pressed'],'false');
+});
+
+test('the customer sees no adjustable or unsupported numeric reach claim',()=>{
+  const html=readFileSync(require('node:path').join(__dirname,'../dist/index.html'),'utf8');
+  const section=html.split('id="diferenca"')[1].split('id="kits"')[0];
+  assert.doesNotMatch(section,/led-reach|reach-output|halogen-distance|led-distance|\b(?:35|95|160)\s*(?:m|metros)\b/);
+  assert.equal((section.match(/type="range"/g)||[]).length,1,'only the before/after divider remains');
+  assert.match(section,/Representação ilustrativa/);
 });
 
 test('comparison supports either full scene and exposes the split to assistive technology',()=>{
