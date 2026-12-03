@@ -11,7 +11,7 @@
 
   const W = 1100, H = 600, horizon = 178, loopLength = 300;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const state = {split:50, view:'split', temperature:6000, beam:'low', weather:'dry', moving:!reducedMotion.matches, lights:true};
+  const state = {split:50, view:'split', beam:'low', weather:'dry', moving:!reducedMotion.matches, lights:true};
   const comparison = document.querySelector('#comparison');
   const compareRange = document.querySelector('#compare-range');
   const viewButtons = simulator.querySelectorAll('.view-controls button');
@@ -72,8 +72,7 @@
 
   function lightColor(kind) {
     if (kind === 'halogen') return [236,197,134];
-    if (state.temperature === 4300) return [244,225,184];
-    if (state.temperature === 6500) return [182,216,255];
+    // Illustrative cool white, referenced to the seller's H7 6000 K listing.
     return [228,237,246];
   }
 
@@ -380,7 +379,7 @@
     group.addEventListener('click',event=>{
       const button=event.target.closest('button');if(!button)return;
       const setting=group.dataset.setting;
-      state[setting]=setting==='temperature'?Number(button.dataset.value):button.dataset.value;
+      state[setting]=button.dataset.value;
       group.querySelectorAll('button').forEach(option=>option.setAttribute('aria-pressed',String(option===button)));
       changed();
     });

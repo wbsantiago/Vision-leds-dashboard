@@ -17,9 +17,9 @@ function setup(reduced=false){
   const context=new Proxy({}, {get(target,key){if(key==='createLinearGradient'||key==='createRadialGradient')return ()=>({addColorStop(){}});if(key==='createPattern')return ()=>({});if(key==='measureText')return text=>({width:text.length*7});return target[key]??(()=>{drawCalls++;});}});
   const elements=new Map();
   function el(selector){if(!elements.has(selector))elements.set(selector,new Element());return elements.get(selector);}
-  const groups=['temperature','beam','weather'].map((setting,i)=>{
+  const groups=['beam','weather'].map((setting,i)=>{
     const group=new Element();group.dataset.setting=setting;
-    group.buttons=[['4300','6000','6500'],['low','high'],['dry','rain']][i].map(value=>{const button=new Element();button.dataset.value=value;return button;});
+    group.buttons=[['low','high'],['dry','rain']][i].map(value=>{const button=new Element();button.dataset.value=value;return button;});
     group.querySelectorAll=()=>group.buttons;return group;
   });
   const views=['split','halogen','led'].map(view=>{const button=new Element();button.dataset.view=view;return button;});
@@ -52,10 +52,10 @@ test('reduced motion starts paused and still permits manual playback',()=>{
 
 test('weather, beam and light controls remain available without a distance setting',()=>{
   const s=setup();
+  s.groups[0].emit('click',{target:s.groups[0].buttons[1]});
   s.groups[1].emit('click',{target:s.groups[1].buttons[1]});
-  s.groups[2].emit('click',{target:s.groups[2].buttons[1]});s.groups[0].emit('click',{target:s.groups[0].buttons[0]});
   assert.equal(s.el('#scene-state').textContent,'Farol alto · Chuva');
-  assert.equal(s.groups[0].buttons[0].attrs['aria-pressed'],'true');
+  assert.equal(s.groups[0].buttons[1].attrs['aria-pressed'],'true');
   s.el('#lights-toggle').emit('click');assert.equal(s.el('#scene-state').textContent,'Faróis apagados');
   s.el('#lights-toggle').emit('click');assert.equal(s.el('#lights-toggle').attrs['aria-pressed'],'true');
 });

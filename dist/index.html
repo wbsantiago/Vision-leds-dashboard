@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="simulator.css?v=2">
   <script src="app.js" defer></script>
-  <script src="road-simulator.js?v=2" defer></script>
+  <script src="road-simulator.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -63,7 +63,7 @@
           <div class="simulator-toolbar"><div class="view-controls" role="group" aria-label="Modo de comparação"><button type="button" data-view="split" aria-pressed="true">Comparar</button><button type="button" data-view="halogen" aria-pressed="false">Farol comum</button><button type="button" data-view="led" aria-pressed="false">Vision LED</button></div><button id="motion-toggle" type="button" class="simulator-switch" aria-pressed="true"><span id="motion-icon" aria-hidden="true">Ⅱ</span><span id="motion-label">Pausar trajeto</span></button></div>
           <div class="comparison driving-scene" id="comparison" style="--split:50%" data-view="split">
             <canvas id="road-canvas" width="1100" height="600" role="img" aria-describedby="simulation-note" aria-label="Comparação ilustrativa de uma estrada à noite, com luz halógena à esquerda e LED à direita. Os dois lados usam a mesma cena e o mesmo movimento.">Comparação ilustrativa de luz halógena e LED na mesma estrada. Selecione um farol para ver a cena inteira ou compare os dois lados. O alcance do kit depende do modelo e do veículo.</canvas>
-            <div class="scene-hud"><div class="light-readout halogen-readout"><span class="readout-line" aria-hidden="true"></span><div><strong>Farol comum</strong><small>Luz halógena</small></div></div><div class="light-readout led-readout"><div><strong>Vision LED</strong><small>Luz branca</small></div><span class="readout-line" aria-hidden="true"></span></div></div>
+            <div class="scene-hud"><div class="light-readout halogen-readout"><span class="readout-line" aria-hidden="true"></span><div><strong>Farol comum</strong><small>Luz halógena</small></div></div><div class="light-readout led-readout"><div><strong>Vision LED</strong><small>Branco frio · 6000 K</small></div><span class="readout-line" aria-hidden="true"></span></div></div>
             <span class="scene-state" id="scene-state">Farol baixo · Pista seca</span>
             <div class="compare-line" aria-hidden="true"><span>‹ ›</span></div>
             <label class="sr-only" for="compare-range">Comparar iluminação halógena e LED</label><input id="compare-range" type="range" min="0" max="100" value="50" aria-valuetext="50% de iluminação halógena">
@@ -72,10 +72,10 @@
           </div>
           <div class="simulator-settings">
             <div class="simulation-main-controls"><p>Mesmo trajeto. Mesma câmera.<br><span>Só a representação da luz muda.</span></p><fieldset class="sim-control-group weather-control"><legend>Experimente na chuva</legend><div class="segment-control" data-setting="weather"><button type="button" data-value="dry" aria-pressed="true">Pista seca</button><button type="button" data-value="rain" aria-pressed="false">Com chuva</button></div></fieldset></div>
-            <details class="simulation-options"><summary>Mais opções de luz</summary><div class="simulation-controls"><fieldset class="sim-control-group"><legend>Cor do LED</legend><div class="segment-control" data-setting="temperature"><button type="button" data-value="4300" aria-pressed="false">4300K</button><button type="button" data-value="6000" aria-pressed="true">6000K</button><button type="button" data-value="6500" aria-pressed="false">6500K</button></div></fieldset><fieldset class="sim-control-group"><legend>Facho dos dois faróis</legend><div class="segment-control" data-setting="beam"><button type="button" data-value="low" aria-pressed="true">Baixo</button><button type="button" data-value="high" aria-pressed="false">Alto</button></div></fieldset><button id="lights-toggle" class="simulator-switch" type="button" aria-pressed="true"><span class="headlamp-icon" aria-hidden="true">☼</span><span id="lights-label">Faróis acesos</span></button></div></details>
+            <details class="simulation-options"><summary>Mais opções de luz</summary><div class="simulation-controls"><fieldset class="sim-control-group"><legend>Facho dos dois faróis</legend><div class="segment-control" data-setting="beam"><button type="button" data-value="low" aria-pressed="true">Baixo</button><button type="button" data-value="high" aria-pressed="false">Alto</button></div></fieldset><button id="lights-toggle" class="simulator-switch" type="button" aria-pressed="true"><span class="headlamp-icon" aria-hidden="true">☼</span><span id="lights-label">Faróis acesos</span></button></div></details>
           </div>
         </div>
-        <div class="simulation-bottom"><p id="simulation-note">Representação ilustrativa da iluminação. O alcance e o resultado real dependem do kit, do conjunto óptico e da regulagem do veículo. Consulte a opção para seu carro.</p><a class="text-link" href="#orcamento">Encontrar o LED para meu carro</a></div>
+        <div class="simulation-bottom"><p id="simulation-note">Referência de cor: kit LED H7 de 6000 K. Representação ilustrativa da iluminação; não é uma medição de alcance. O resultado real depende do kit, do conjunto óptico e da regulagem do veículo. Confirme a compatibilidade para seu carro.</p><a class="text-link" href="#orcamento">Encontrar o LED para meu carro</a></div>
       </div>
     </section>
 

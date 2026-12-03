@@ -12,9 +12,19 @@ Um estudo da AAA, publicado em 2015, encontrou cerca de 25% mais alcance em sist
 
 A OSRAM anuncia até 150 m de facho para uma lâmpada halógena de desempenho, em condições especificadas pelo fabricante. Isso também mostra que não existe um alcance único para todo farol halógeno. Não é o modelo de referência do kit Vision LEDs. Fonte: [OSRAM — NIGHT BREAKER 220](https://www.osram.com/ecat/NIGHT%20BREAKER%20220-Halogen%20headlight%20lamps-Car%20lighting-Automotive/gb/en/GPS01_4099561/).
 
+## Anúncio enviado pelo responsável — 3 de dezembro de 2026
+
+O link https://meli.la/1BQ7rEP redireciona para um perfil de afiliado com o produto em destaque [Kit Lâmpada Super LED H7 6000K Canbus Automotiva + Brinde](https://www.mercadolivre.com.br/kit-lampada-super-led-h7-6000k-canbus-automotiva-brinde/up/MLBU4697020480), anúncio MLB5040884119, vendido por VISIONLEDSBR. A ficha e a descrição foram lidas diretamente na página do anúncio.
+
+Informações consistentes no anúncio: encaixe H7 e luz branco-frio de 6000 K. A descrição também declara um par de lâmpadas e tensão 12/24 V. São informações declaradas pelo vendedor, não resultados de ensaio independente.
+
+Há divergência de identificação: a ficha informa marca DualVision, enquanto a descrição informa Bull Vision. A ficha declara consumo de 260 W sem esclarecer se é por lâmpada ou pelo par. A menção à linha K5C é uma comparação comercial e não identifica este kit como K5C. Não foi encontrada documentação primária do fabricante que resolva essa divergência e comprove alcance para este produto.
+
+O anúncio não informa alcance em metros nem apresenta ensaio fotométrico com veículo, conjunto óptico, regulagem e critério de iluminação. Não foram transferidos números de anúncios relacionados ou de outros modelos para este kit. O número de registro/certificação exibido no marketplace não foi validado e não foi usado como comprovação no site.
+
 ## Dados que ainda faltam
 
-O material disponível identifica famílias comerciais (Super LED Farol, milha/neblina, DRL e iluminação interna), mas não identifica fabricante e código técnico da lâmpada de farol vendida. Foi solicitado ao responsável o modelo exato ou o link da ficha técnica.
+Ainda faltam fabricante/modelo inequívocos e um ensaio aplicável ao kit no conjunto óptico de referência.
 
 Para publicar uma comparação quantitativa, é necessário identificar a lâmpada comum de referência, a lâmpada LED vendida, o veículo/conjunto óptico, o farol baixo ou alto, a regulagem e as condições de ensaio. Potência em watts, temperatura de cor e fluxo luminoso declarado, isoladamente, não permitem deduzir um alcance medido na pista.
 
@@ -26,3 +36,4 @@ Para publicar uma comparação quantitativa, é necessário identificar a lâmpa
 - Mostrar diferenças ilustrativas de cor e contraste com perfis fixos; esses perfis são escolhas de representação visual e não equivalem a ensaio fotométrico.
 - Identificar a cena como ilustração e explicar que o resultado depende do kit, do conjunto óptico e da regulagem.
 - Reservar a publicação de metros ou porcentagens reais para quando houver documentação aplicável ao produto vendido.
+- Fixar a referência visual em branco-frio de 6000 K, conforme o anúncio H7 fornecido, e retirar as opções de 4300/6500 K. A representação RGB é ilustrativa, não uma reprodução colorimétrica calibrada.
