@@ -37,3 +37,9 @@ Para publicar uma comparação quantitativa, é necessário identificar a lâmpa
 - Identificar a cena como ilustração e explicar que o resultado depende do kit, do conjunto óptico e da regulagem.
 - Reservar a publicação de metros ou porcentagens reais para quando houver documentação aplicável ao produto vendido.
 - Fixar a referência visual em branco-frio de 6000 K, conforme o anúncio H7 fornecido, e retirar as opções de 4300/6500 K. A representação RGB é ilustrativa, não uma reprodução colorimétrica calibrada.
+
+## Refinamento visual solicitado — 3 de dezembro de 2026
+
+Foram acrescentadas curvas com câmera acompanhando a tangente da estrada, movimento aproximadamente 2,1 vezes mais rápido e veículos vindo pela faixa contrária, com perspectiva e ordenação por profundidade. A trajetória, o trânsito e as luzes dos veículos da cena são compartilhados entre os dois modos.
+
+Antes desse refinamento, os dois perfis tinham a mesma atenuação por profundidade, variando sobretudo cor e contraste. Agora os perfis ilustrativos também diferem na queda de iluminação, no espalhamento lateral e na extensão visível. Esses parâmetros são direção de arte para comunicar a comparação solicitada, sem calibração ou equivalência com uma medição do kit anunciado. Não é possível derivar metros ou um ganho percentual do produto a partir da animação. Essa limitação aparece explicitamente na legenda da demonstração.

@@ -10,6 +10,7 @@
   }
 
   const W = 1100, H = 600, horizon = 178, loopLength = 300;
+  const drivingSpeed = 11.5;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const state = {split:50, view:'split', beam:'low', weather:'dry', moving:!reducedMotion.matches, lights:true};
   const comparison = document.querySelector('#comparison');
@@ -48,25 +49,32 @@
   scenery.push({type:'person',worldZ:196,x:4.6});
   for(let i=0;i<18;i++) scenery.push({type:'rail',worldZ:i*17,x:-4.65});
 
+  function roadCurve(z) {
+    // Subtract the local tangent so the camera follows its lane through each bend.
+    const phase=travel*.018+.6,ahead=z*.018;
+    return (Math.sin(phase+ahead)-Math.sin(phase)-Math.cos(phase)*ahead)*8.5;
+  }
+
   function project(x, z, height = 0) {
     const perspective = 1000 / (z + 5);
-    const curve = Math.sin((z + travel) * .008) * 1.0 - Math.sin(travel * .008) * 1.0;
+    const curve = roadCurve(z);
     // The camera stays in the right-hand lane; both lighting passes share it.
     return {x:W * .5 + (x - 1.65 + curve) * perspective,y:horizon + (2.1 - height) * perspective,s:perspective};
   }
 
   function lightAt(z, x, kind) {
     if (!state.lights) return 0;
-    // Art-direction parameters, not measured product ranges or lumen values.
-    // Shared optics and modest contrast changes avoid the former arbitrary 35/95 m claim.
-    const depth=z/105,high=state.beam==='high';
-    const attenuation=1/(1+Math.pow(depth/(high?.68:.48),2.4));
-    const farFade=1-clamp((depth-(high?1.05:.74))/.85);
-    const localX=x-1.65;
-    const spread=2.8+z*(high?.052:.075);
+    // Illustrative beam profiles: these are art direction, not product measurements.
+    // Neither the world units nor these falloffs express an actual reach in metres.
+    const depth=z/105,high=state.beam==='high',led=kind==='led';
+    const focus=high?(led?.96:.68):(led?.68:.44);
+    const attenuation=1/(1+Math.pow(depth/focus,2.8));
+    const farFade=1-clamp((depth-(high?1.18:.78))/(led?.85:.58));
+    const localX=x-1.65+roadCurve(z);
+    const spread=(led?3.0:2.6)+z*(high?.055:led?.072:.060);
     const lobe=offset=>Math.exp(-Math.pow((localX-offset)/spread,4));
     const lateral=Math.min(1,(lobe(-.62)+lobe(.62))*.56);
-    const contrast=kind==='halogen'?.72:1.02;
+    const contrast=led?1.1:.67;
     return clamp(attenuation*farFade*lateral*contrast*(state.weather==='rain'?.8:1));
   }
 
@@ -132,12 +140,12 @@
     // Project world-space strips far to near so roadside geometry advances naturally.
     let previousStrip=212;
     for(let z=210;z>=0;z-=z<20?.35:z<70?1:2) {
-      const far=previousStrip, illumination=lightAt(z,0,kind);
+      const far=previousStrip, illumination=lightAt(z,1.65,kind);
       previousStrip=z;
       const ground=surfaceGradient(z,-28,28,[7,13,15],mix([39,45,36],light,.08),kind,.85);
       roadQuad(-80,80,z,far,ground);
       const grain=seed(Math.floor((z+travel)*11))*.55;
-      const asphalt=surfaceGradient(z,-3.9,3.9,[12+grain,16+grain,20+grain],mix([69,74,77],light,.10),kind);
+      const asphalt=surfaceGradient(z,-3.9,3.9,[12+grain,16+grain,20+grain],mix([69,74,77],light,.22),kind);
       roadQuad(-3.9,3.9,z,far,asphalt);
       const shoulder=rgb(mix([20,25,28],mix([98,100,93],light,.23),illumination*.7));
       roadQuad(-4.13,-3.9,z,far,shoulder);roadQuad(3.9,4.13,z,far,shoulder);
@@ -156,7 +164,9 @@
     }
     ctx.save();
     ctx.beginPath();
-    const roadPoints=[project(-3.9,0),project(3.9,0),project(3.9,212),project(-3.9,212)];
+    const roadPoints=[];
+    for(let z=0;z<=212;z+=4)roadPoints.push(project(-3.9,z));
+    for(let z=212;z>=0;z-=4)roadPoints.push(project(3.9,z));
     roadPoints.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.clip();
     ctx.globalAlpha=state.lights ? .38 : .05;ctx.globalCompositeOperation='soft-light';
     ctx.translate(0,(travel*13)%128);ctx.fillStyle=asphaltTexture;ctx.fillRect(0,-128,W,H+128);ctx.restore();
@@ -255,8 +265,8 @@
     label('Pedestre no acostamento',{x:p.x+s*.5,y:p.y-s*1.8,s},lit,'left');
   }
 
-  function drawCar(kind) {
-    const z=68+Math.sin(travel*.008)*5,p=project(1.65,z),s=p.s,lit=lightAt(z,1.65,kind);
+  function drawCar(z,kind) {
+    const p=project(1.65,z),s=p.s,lit=lightAt(z,1.65,kind);
     ctx.fillStyle='#0008';ctx.beginPath();ctx.ellipse(p.x,p.y+s*.03,s*1.07,s*.1,0,0,Math.PI*2);ctx.fill();
     for(const side of [-1,1]){ctx.fillStyle='#03070b';ctx.fillRect(p.x+side*s*.82-s*.09,p.y-s*.4,s*.18,s*.42);}
     const body=ctx.createLinearGradient(p.x-s,p.y,p.x+s,p.y);
@@ -272,6 +282,36 @@
     }
     ctx.fillStyle=rgb(mix([27,35,40],[201,210,206],lit));ctx.fillRect(p.x-s*.20,p.y-s*.40,s*.40,s*.14);
     ctx.strokeStyle='#07121d';ctx.lineWidth=Math.max(.5,s*.035);ctx.beginPath();ctx.moveTo(p.x-s*.75,p.y-s*.21);ctx.lineTo(p.x+s*.75,p.y-s*.21);ctx.stroke();
+  }
+
+  function drawOncomingCar(z,kind) {
+    const p=project(-1.85,z),s=p.s,lit=lightAt(z,-1.85,kind);
+    if(p.x+s*1.3<0||p.x-s*1.3>W)return;
+    ctx.fillStyle='#0009';ctx.beginPath();ctx.ellipse(p.x,p.y+s*.02,s*1.08,s*.12,0,0,Math.PI*2);ctx.fill();
+    for(const side of [-1,1]) {
+      ctx.fillStyle='#030609';ctx.fillRect(p.x+side*s*.82-s*.10,p.y-s*.40,s*.20,s*.43);
+    }
+    const body=ctx.createLinearGradient(p.x-s,p.y-s*1.3,p.x+s,p.y);
+    body.addColorStop(0,rgb(mix([23,32,43],[124,140,158],lit*.75)));
+    body.addColorStop(.5,rgb(mix([39,49,61],[174,188,198],lit*.75)));
+    body.addColorStop(1,rgb(mix([13,22,32],[77,95,112],lit*.7)));
+    polygon([{x:p.x-s*.92,y:p.y-s*.12},{x:p.x-s*.98,y:p.y-s*.65},{x:p.x-s*.73,y:p.y-s*.91},{x:p.x-s*.53,y:p.y-s*1.30},{x:p.x+s*.53,y:p.y-s*1.30},{x:p.x+s*.73,y:p.y-s*.91},{x:p.x+s*.98,y:p.y-s*.65},{x:p.x+s*.92,y:p.y-s*.12}],body);
+    polygon([{x:p.x-s*.49,y:p.y-s*1.23},{x:p.x+s*.49,y:p.y-s*1.23},{x:p.x+s*.65,y:p.y-s*.89},{x:p.x-s*.65,y:p.y-s*.89}],'#08121f');
+    ctx.strokeStyle='#b6d3e13b';ctx.lineWidth=Math.max(.5,s*.025);
+    ctx.beginPath();ctx.moveTo(p.x-s*.68,p.y-s*.81);ctx.quadraticCurveTo(p.x,p.y-s*.70,p.x+s*.68,p.y-s*.81);ctx.stroke();
+    ctx.fillStyle='#06101a';ctx.fillRect(p.x-s*.40,p.y-s*.46,s*.80,s*.18);
+    ctx.strokeStyle='#8299aa66';ctx.lineWidth=Math.max(.5,s*.02);
+    for(let i=0;i<3;i++){const y=p.y-s*(.43-i*.05);ctx.beginPath();ctx.moveTo(p.x-s*.34,y);ctx.lineTo(p.x+s*.34,y);ctx.stroke();}
+    // Its own headlights stay identical in both views, including when ours are off.
+    for(const side of [-1,1]) {
+      const x=p.x+side*s*.69,y=p.y-s*.57;
+      const glow=ctx.createRadialGradient(x,y,0,x,y,s*.80);
+      glow.addColorStop(0,'#eff6ffb8');glow.addColorStop(.16,'#e1efff54');glow.addColorStop(1,'#dceaff00');
+      ctx.fillStyle=glow;ctx.fillRect(x-s,y-s,s*2,s*2);
+      ctx.fillStyle='#f5f8ff';ctx.fillRect(x-s*.19,y-s*.055,s*.38,s*.11);
+      ctx.fillStyle='#c2dcf4';ctx.fillRect(x-s*.16,y+s*.055,s*.32,s*.025);
+    }
+    ctx.fillStyle='#c1ccd2';ctx.fillRect(p.x-s*.20,p.y-s*.24,s*.40,s*.11);
   }
 
   function drawRain(kind) {
@@ -291,17 +331,19 @@
 
   function drawScene(kind) {
     drawSky();drawRoad(kind);
-    const items=scenery.map(object=>({object,z:wrap(object.worldZ-travel)})).filter(item=>item.z>1.5&&item.z<210).sort((a,b)=>b.z-a.z);
-    let carDrawn=false;
-    for(const {object,z} of items) {
-      if(!carDrawn&&z<68+Math.sin(travel*.008)*5){drawCar(kind);carDrawn=true;}
+    const items=scenery.map(object=>({object,z:wrap(object.worldZ-travel)}));
+    items.push({object:{type:'lead-car'},z:68+Math.sin(travel*.008)*5});
+    for(const offset of [135,285])items.push({object:{type:'oncoming-car'},z:wrap(offset-travel*1.85)});
+    const visibleItems=items.filter(item=>item.z>1.5&&item.z<210).sort((a,b)=>b.z-a.z);
+    for(const {object,z} of visibleItems) {
       if(object.type==='tree')drawTree(object,z,kind);
       else if(object.type==='post')drawPost(object,z,kind);
       else if(object.type==='sign')drawSign(object,z,kind);
       else if(object.type==='rail')drawRail(object,z,kind);
+      else if(object.type==='lead-car')drawCar(z,kind);
+      else if(object.type==='oncoming-car')drawOncomingCar(z,kind);
       else drawPerson(object,z,kind);
     }
-    if(!carDrawn)drawCar(kind);
     drawRain(kind);
     const vignette=ctx.createRadialGradient(W*.5,H*.55,100,W*.5,H*.55,W*.65);
     vignette.addColorStop(0,'#00000000');vignette.addColorStop(1,'#00040b99');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
@@ -350,7 +392,7 @@
     if(!visible||document.hidden||(!state.moving&&!transitioning)){previousTime=0;return;}
     const elapsed=previousTime?Math.min((time-previousTime)/1000,.05):0;
     previousTime=time;
-    if(state.moving){travel+=elapsed*5.5;rainTime=(rainTime+elapsed)%120;}
+    if(state.moving){travel+=elapsed*drivingSpeed;rainTime=(rainTime+elapsed)%120;}
     if(transitioning){
       if(transitionStarted===null)transitionStarted=time;
       const progress=clamp((time-transitionStarted)/450);

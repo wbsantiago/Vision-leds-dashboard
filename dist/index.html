@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="simulator.css?v=2">
   <script src="app.js" defer></script>
-  <script src="road-simulator.js?v=3" defer></script>
+  <script src="road-simulator.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -58,7 +58,7 @@
 
     <section id="diferenca" class="difference section-pad section-anchor">
       <div class="wrap">
-        <div class="section-heading simulator-heading"><div><p class="section-label">Veja a diferença em movimento</p><h2>A MESMA ESTRADA.<br>UMA NOVA VISÃO.</h2></div><p>Compare a cor da luz e o contraste nas faixas, no asfalto e no acostamento. Troque o farol e observe a mesma cena.</p></div>
+        <div class="section-heading simulator-heading"><div><p class="section-label">Veja a diferença em movimento</p><h2>A MESMA ESTRADA.<br>UMA NOVA VISÃO.</h2></div><p>Acompanhe as curvas e os carros na faixa contrária. Troque o farol e compare a representação do facho, das faixas e do acostamento.</p></div>
         <div class="simulator" id="road-simulator">
           <div class="simulator-toolbar"><div class="view-controls" role="group" aria-label="Modo de comparação"><button type="button" data-view="split" aria-pressed="true">Comparar</button><button type="button" data-view="halogen" aria-pressed="false">Farol comum</button><button type="button" data-view="led" aria-pressed="false">Vision LED</button></div><button id="motion-toggle" type="button" class="simulator-switch" aria-pressed="true"><span id="motion-icon" aria-hidden="true">Ⅱ</span><span id="motion-label">Pausar trajeto</span></button></div>
           <div class="comparison driving-scene" id="comparison" style="--split:50%" data-view="split">
@@ -75,7 +75,7 @@
             <details class="simulation-options"><summary>Mais opções de luz</summary><div class="simulation-controls"><fieldset class="sim-control-group"><legend>Facho dos dois faróis</legend><div class="segment-control" data-setting="beam"><button type="button" data-value="low" aria-pressed="true">Baixo</button><button type="button" data-value="high" aria-pressed="false">Alto</button></div></fieldset><button id="lights-toggle" class="simulator-switch" type="button" aria-pressed="true"><span class="headlamp-icon" aria-hidden="true">☼</span><span id="lights-label">Faróis acesos</span></button></div></details>
           </div>
         </div>
-        <div class="simulation-bottom"><p id="simulation-note">Referência de cor: kit LED H7 de 6000 K. Representação ilustrativa da iluminação; não é uma medição de alcance. O resultado real depende do kit, do conjunto óptico e da regulagem do veículo. Confirme a compatibilidade para seu carro.</p><a class="text-link" href="#orcamento">Encontrar o LED para meu carro</a></div>
+        <div class="simulation-bottom"><p id="simulation-note">Referência de cor: kit LED H7 de 6000 K. Representação ilustrativa: a intensidade e a extensão dos fachos não são medições deste produto. O resultado real depende do kit, do conjunto óptico e da regulagem do veículo. Confirme a compatibilidade para seu carro.</p><a class="text-link" href="#orcamento">Encontrar o LED para meu carro</a></div>
       </div>
     </section>
 
