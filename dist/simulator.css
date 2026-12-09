@@ -43,3 +43,5 @@
 .simulation-bottom{margin-top:18px}.simulation-bottom p{font-size:.75rem}.driving-scene .compare-line span{height:44px;width:44px}.simulator:focus-within{scroll-margin-top:85px}
 }
 @media(prefers-reduced-motion:reduce){.light-readout,.driving-scene .compare-line{transition:none}}
+.simulation-options{margin-top:0;border-top:0}.simulation-options>summary{padding-top:0;min-height:44px;font-size:.875rem}.simulation-controls{align-items:end;flex-wrap:wrap}.simulation-bottom p{font-size:.875rem}
+@media(max-width:650px){.weather-control{margin-top:0}.light-readout small,.scene-state,.drag-hint{font-size:.75rem}.simulation-bottom p{font-size:.875rem}.simulator-toolbar>.simulator-switch{min-height:44px}.simulation-options>summary{font-size:.875rem}.simulation-controls{display:grid}}

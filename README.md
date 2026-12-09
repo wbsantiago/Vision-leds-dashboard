@@ -5,7 +5,7 @@ Site de iluminação automotiva com orçamento pelo WhatsApp, catálogo de kits 
 ## Conteúdo
 
 - Página responsiva em português, com as cores e identidade da Vision LEDs Brasil.
-- Consulta com marca, modelo, ano e preferência por instalação local ou envio.
+- Orçamento com um campo obrigatório para o carro, detalhes opcionais e abertura direta de uma mensagem no WhatsApp.
 - Comparação de estrada em perspectiva, com modos Farol comum / Vision LED / Comparar, transição suave, chuva e pausa do movimento. Cor, facho e liga/desliga ficam em opções recolhidas.
 - Contato publicado pela empresa: WhatsApp +55 43 99436-4617 e Instagram @visionleds_br.
 
@@ -32,7 +32,7 @@ Abra http://127.0.0.1:4173.
 ```sh
 node --check dist/app.js
 node --check dist/road-simulator.js
-node --test tests/simulator.test.cjs
+node --test tests/*.test.cjs
 ```
 
 Os testes cobrem pausa e retomada, interrupção fora da tela ou em aba oculta, movimento reduzido, controles de luz, extremos do comparador, troca de farol com o trajeto pausado e remoção do ajuste de distância.

@@ -8,3 +8,58 @@
 @media(max-width:650px){.kit-card{grid-template-columns:100px 1fr}.kit-copy .btn{padding-inline:8px}.header nav a{font-size:1rem}.footer-bottom{padding-bottom:50px}}
 @media(max-width:360px){.kit-card{grid-template-columns:80px 1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* Conversion and accessibility review — web-design-guidelines, December 2026. */
+h1,h2,h3{text-wrap:balance}
+p{overflow-wrap:anywhere}
+.btn-red{background:#d91f2c}.btn-red:hover{background:#bb1723}
+.hero{min-height:620px}.hero-inner{padding-block:70px 108px}
+.hero-description{max-width:440px}.hero-reassurance{font-size:.875rem;max-width:440px}
+.hero-actions{gap:18px}.hero-actions>.btn{padding-inline:20px}
+.section-anchor{scroll-margin-top:20px}
+button,a,input,select,summary{scroll-margin-block:115px 100px;-webkit-tap-highlight-color:#89bfff30}
+.quote-layout>*{min-width:0}
+.quote-form>label{display:block;font-size:1rem;margin-bottom:10px}
+.field-required{font-size:.875rem;font-weight:400;color:var(--muted)}
+.quote-form>#veiculo{font-size:1rem;height:54px}
+.field-help{font-size:.875rem;margin-top:9px}
+.field-error{font-size:.875rem;color:#ffb3bb;margin-top:9px}
+#veiculo[aria-invalid=true]{border-color:#ff8493;box-shadow:0 0 0 1px #ff8493}
+.quote-options{border-block:1px solid #3a414e;margin-top:22px;padding-bottom:0}
+.quote-options>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;font-size:.875rem;color:#e0e6ee;list-style:none}
+.quote-options>summary:before{content:'+';font-size:1.2rem;color:#d4dfec}
+.quote-options[open]>summary:before{content:'−'}
+.quote-options>summary::-webkit-details-marker{display:none}
+.quote-options>summary>span{color:var(--muted)}
+.quote-options .second-row{margin-top:0;padding-bottom:18px;align-items:start}
+.quote-form .radio-label{min-height:44px;padding:5px 0;cursor:pointer}
+.quote-form legend{margin-bottom:2px}
+.quote-result{overflow-wrap:anywhere}
+.plain-button,.dialog-close{min-height:44px;min-width:44px}
+.dialog-close{right:8px;top:6px}
+dialog{overscroll-behavior:contain}
+dialog p{padding-right:4px}
+.floating-whatsapp{bottom:calc(20px + env(safe-area-inset-bottom));right:calc(20px + env(safe-area-inset-right));min-height:52px}
+.footer-bottom{padding-bottom:80px}
+@media(max-width:900px){.quote-heading{display:block}.quote-heading>p:not(.section-label){margin-top:17px;max-width:480px}}
+@media(max-width:650px){
+  .hero{min-height:0;padding-bottom:310px}
+  .hero-inner{padding-block:32px 25px}
+  h1{font-size:clamp(3.8rem,16vw,5.5rem)}
+  .hero-media{height:280px;bottom:60px}
+  .hero-bottom{font-size:.75rem;gap:6px 14px;padding-block:13px}
+  .hero-bottom span:last-child{flex-basis:auto}
+  .hero-description{font-size:1rem;line-height:1.7}
+  .hero-reassurance{font-size:.875rem;line-height:1.6}
+  .hero-intro{font-size:.875rem;margin-bottom:17px}
+  .hero-actions .btn{font-size:.9375rem;min-height:54px}
+  .hero-actions .text-link{font-size:.9375rem;min-height:44px}
+  .quote-heading>p:not(.section-label){font-size:1rem}
+  .quote-options .second-row{gap:16px}
+  .form-bottom .btn{font-size:1rem}
+  .kit-category{font-size:.75rem}
+  .floating-whatsapp{left:16px;right:16px;justify-content:center;border-radius:8px;font-size:.9375rem;bottom:calc(12px + env(safe-area-inset-bottom));padding:12px 16px}
+  .floating-whatsapp span{display:inline}
+  .floating-whatsapp svg{width:24px;height:24px}
+  .footer-bottom{padding-bottom:90px}
+}
